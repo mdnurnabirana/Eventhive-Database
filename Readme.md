@@ -139,7 +139,7 @@ WHERE
     category = 'tech'
     AND available_seats > 0
     AND date >= TIMESTAMPTZ '2027-02-01 09:00:00+06'
-ORDER BY date ASC;
+ORDER BY date ASC, id ASC;
 ```
 
 ### Query 4: Calculate Confirmed Bookings and Event Revenue
@@ -154,13 +154,13 @@ SELECT
     e.title,
     COUNT(b.id) AS confirmed_bookings,
     SUM(b.tickets_booked) AS tickets_sold,
-    SUM(b.total_price) AS total_revenue
+    SUM(b.total_price) AS revenue
 FROM events e
 INNER JOIN bookings b ON e.id = b.event_id
 WHERE b.status = 'confirmed'
 GROUP BY e.id, e.title
 HAVING COUNT(b.id) > 2
-ORDER BY total_revenue DESC, e.id ASC;
+ORDER BY revenue DESC, e.id ASC;
 ```
 
 ## 📚 SQL Concepts Demonstrated
